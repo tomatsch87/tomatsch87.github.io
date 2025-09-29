@@ -1,0 +1,132 @@
+:root {
+  --bg-gradient: linear-gradient(180deg, #0a0e1a 0%, #1a1f2e 100%);
+  --terminal-bg: rgba(0, 0, 0, 0.6);
+  --terminal-border: rgba(255, 255, 255, 0.1);
+  --text-color: #e8e8e8;
+  --accent-color: 147, 197, 253;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Courier New", monospace;
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.night-sky {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.star {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: twinkle 4s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.constellation-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--accent-color), 0.95) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 6px rgba(var(--accent-color), 0.95);
+  transform-origin: left center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease-in-out;
+  z-index: 1;
+}
+
+.constellation-line.active {
+  opacity: 1;
+}
+
+.terminal-window {
+  position: relative;
+  z-index: 2;
+  width: min(90vw, 900px);
+  max-height: 80vh;
+  padding: 2rem;
+  background: var(--terminal-bg);
+  border: 1px solid var(--terminal-border);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.12),
+    0 0 20px rgba(147, 197, 253, 0.08), 0 0 60px rgba(255, 255, 255, 0.02);
+  overflow-y: auto;
+}
+
+.terminal-text {
+  font-size: 1.15rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+a {
+  color: rgba(var(--accent-color), 0.75);
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+a:hover,
+a:focus {
+  color: rgb(var(--accent-color));
+}
+
+@media (max-width: 768px) {
+  .terminal-window {
+    width: 95vw;
+    max-height: 85vh;
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+  }
+
+  .terminal-text {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
